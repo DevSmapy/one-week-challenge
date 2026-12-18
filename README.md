@@ -1,16 +1,23 @@
-# OWC - One-Week-Challenge
-Weekly data challenges focused on problem-solving, analysis, and continuous improvement.
+# OWC · One Week Challenge
+
 > **One week. One problem. One learning cycle.**
 >
-> 일주일 동안 하나의 데이터 분석 문제를 정의하고, 분석하고, 검증하고, 회고하는 반복 학습 프로젝트.
+> 매주 하나의 데이터 분석 문제를 정하고, 가설을 검증한 뒤 결과와 판단 과정을 기록합니다.
+
+## Challenge Index
+
+| 챌린지 | 주간 일정 (2026년) | 분석 질문과 주요 결과 | 자료 |
+|---|---|---|---|
+| [OWC-004 · 연말 프로모션](challenges/owc-004-year-end-trends/) | 12.13–12.19 | 할인을 두 번으로 나누면 초기 관심을 더 잘 포착할까? 과거 40건 중 검색 상승보다 늦은 시작은 22건에서 9건으로 줄었습니다. | [최종 보고](challenges/owc-004-year-end-trends/reports/OWC-004-Final-Review.pptx) · [리뷰](challenges/owc-004-year-end-trends/reports/ai-review.md) |
+| [OWC-003 · 보드게임 검색 추세](challenges/owc-003-boardgame-trend/) | 12.06–12.12 | 검색 상승을 확인하고 캠페인을 준비해도 될까? 5년 중 4년은 신호를 확인할 때 이미 검색 정점 주가 시작됐습니다. | [최종 보고](challenges/owc-003-boardgame-trend/reports/OWC-003-Final-Review.pptx) |
+| [OWC-002 · 마케팅 캠페인](challenges/owc-002-marketing-campaign-results/) | 11.29–12.05 | 고객 특성에 따라 캠페인 수락률이 달라질까? 5개 캠페인 중 4개에서 가구소득 구간별 차이가 나타났습니다. | [분석 보고](challenges/owc-002-marketing-campaign-results/reports/OWC-002-Campaign-Review.pptx) |
+| [OWC-001 · 레스토랑 주문](challenges/owc-001-restaurant-orders/) | 11.22–11.28 | 어떤 메뉴가 자주 팔리고 고액 주문에는 무엇이 담겼을까? 메뉴와 주문 내역을 연결해 판매 빈도와 결제액 상위 5건의 구성을 살펴봤습니다. | [분석 노트북](challenges/owc-001-restaurant-orders/notebooks/Analysis.ipynb) · [SQL](challenges/owc-001-restaurant-orders/sql/) |
+
+**최근 분석** · [OWC-004](challenges/owc-004-year-end-trends/README.md)는 마케팅팀의 의뢰를 가정한 시뮬레이션입니다. 10월과 12월에 나눠 할인하면 초기 관심을 더 자주 포착했지만, 할인 기간과 검색 정점이 겹치는 경우는 줄었습니다. 최종 보고에서 제안한 일정과 보고 후 추가 검증을 구분해 정리했습니다.
 
 ## 1. Overview
 
-OWC(One Week Challenge)는 매주 하나의 데이터 분석 과제를 수행하며 문제 해결 능력과 데이터 분석 역량을 발전시키기 위한 개인 프로젝트입니다.
-
-프로젝트의 목표는 매주 완성된 결과물을 만드는 것이 아닙니다.
-
-**문제를 정의하고, 데이터를 통해 가설을 검증하고, 분석 결과를 해석하며, 시행착오에서 배우는 과정을 반복하는 것**이 핵심입니다.
+공개 데이터 과제와 현업 의뢰 시뮬레이션을 통해 분석 결과를 실제 의사결정에 어떻게 활용할 수 있는지 연습하는 개인 프로젝트입니다. 처음 세운 가설을 바꾼 이유와 데이터만으로 판단하기 어려운 부분도 함께 기록합니다.
 
 ### Objectives
 
@@ -100,7 +107,7 @@ AI의 제안을 그대로 정답으로 받아들이지 않습니다. 중요한 �
 | Friday | Documentation | 코드 정리, 시각화, 보고서 작성 | README & Report |
 | Saturday | Review | AI 리뷰, 공개 풀이 비교, 회고 | Review & Retrospective |
 
-요일별 작업은 권장 흐름이며, 과제의 특성에 따라 조정할 수 있습니다.
+요일별 작업은 과제에 따라 조정합니다. OWC-004에서는 기획 미팅에서 의사결정 문제를 정하고, 중간보고에서 예산과 운영 제약을 확인한 뒤, 최종 보고와 질의응답에서 권장안과 대안을 검토했습니다.
 
 ### Definition of Done
 
@@ -120,48 +127,18 @@ AI의 제안을 그대로 정답으로 받아들이지 않습니다. 중요한 �
 
 ## 4. Repository Structure
 
-```text
-one-week-challenge/
-│
-├── README.md
-├── pyproject.toml
-├── uv.lock
-├── .python-version
-├── .gitignore
-│
-├── templates/
-│   ├── challenge-template.md
-│   └── review-template.md
-│
-└── challenges/
-    ├── owc-001-restaurant-orders/
-    │   ├── README.md
-    │   ├── data/
-    │   ├── notebooks/
-    │   ├── sql/
-    │   └── reports/
-    │       ├── findings.md
-    │       ├── ai-review.md
-    │       └── retrospective.md
-    │
-    └── owc-002-example/
-        └── ...
-```
-
-### Directory Guidelines
+[challenges/](challenges/) 아래에 과제별로 폴더를 만들고, 필요한 자료만 해당 폴더에 보관합니다. 아래 경로는 [OWC-004](challenges/owc-004-year-end-trends/)를 기준으로 합니다.
 
 | Directory | Purpose |
 |---|---|
-| `templates/` | 문제 정의 및 회고 템플릿 |
-| `challenges/` | 주차별 챌린지 |
+| `README.md` | 분석 질문, 주요 결론, 한계, 재현 방법 |
+| `docs/` | 분석 기획서와 가설 수정 과정 |
 | `data/` | 분석에 사용한 데이터 |
 | `notebooks/` | Jupyter Notebook 기반 분석 |
-| `sql/` | SQL 쿼리 |
-| `reports/` | 발견 사항, AI 리뷰, 회고 |
-
-각 챌린지에는 독립적인 `README.md`를 작성합니다.
-
-분석에 사용하지 않은 폴더는 생성하거나 유지할 필요가 없습니다.
+| `sql/` | SQL 쿼리와 뷰 정의 |
+| `src/` | 분석 및 결과 검증용 Python 코드 |
+| `outputs/` | 계산 결과와 시각화 |
+| `reports/` | 중간·최종 보고 자료, 발표 원고, AI 리뷰 |
 
 ---
 
@@ -171,13 +148,14 @@ one-week-challenge/
 
 - **Language:** Python 3.13
 - **Package Manager:** uv
-- **Data Processing:** Pandas, NumPy, PyArrow
-- **SQL Analytics:** DuckDB
+- **Data Processing:** pandas, NumPy, PyArrow
+- **SQL Analytics:** PostgreSQL, DuckDB, SQLAlchemy, psycopg
+- **Statistics:** SciPy, statsmodels
 - **Visualization:** Matplotlib, Seaborn
 - **Notebook:** JupyterLab
 - **Code Quality:** Ruff, Pytest
 
-추가 패키지는 각 챌린지의 요구사항에 따라 설치합니다.
+패키지와 버전은 [pyproject.toml](pyproject.toml)과 [uv.lock](uv.lock)에서 확인할 수 있습니다. PostgreSQL 연결이나 네이버 API 키가 필요한 단계는 챌린지별 문서를 참고하세요.
 
 ### Setup
 
@@ -186,6 +164,12 @@ git clone https://github.com/DevSmapy/one-week-challenge
 cd one-week-challenge
 
 uv sync --locked
+```
+
+저장소 루트에서 아래 명령으로 [OWC-004의 분석 결과](challenges/owc-004-year-end-trends/README.md)를 검증할 수 있습니다. 저장된 CSV를 사용하므로 데이터베이스 연결이나 API 키가 필요하지 않습니다.
+
+```bash
+uv run --locked python challenges/owc-004-year-end-trends/src/check_promotion_timing.py
 ```
 
 ### Run JupyterLab
@@ -343,13 +327,9 @@ AI의 피드백은 검증이 필요한 의견으로 취급합니다.
 
 ---
 
-## 10. Challenge Index
+## 10. Challenge Status
 
-| ID | Period | Topic | Status | Key Learning |
-|---|---|---|---|---|
-| OWC-001 | 2026-11-22 ~ 2026-11-28 | Restaurant Order Analysis | Planned | — |
-
-### Status Definitions
+챌린지의 진행 상태는 분석과 회고를 기준으로 기록합니다.
 
 - **Planned:** 시작 예정
 - **In Progress:** 분석 진행 중
