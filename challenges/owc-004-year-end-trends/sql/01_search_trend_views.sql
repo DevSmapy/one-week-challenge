@@ -1,20 +1,40 @@
 -- DBeaver에서 노트북과 같은 postgres DB에 연결한 뒤 스크립트 전체 실행.
--- 이번 수집의 일반(1), 연말(2) 요청을 기준으로 한다. 키워드 변경 시 기준 ID도 검토한다.
+-- 수집 순서와 무관하게 기본 요청의 endpoint와 JSONB 본문 전체로 유형을 구분한다.
+-- 수집 노트북 2절의 기본 조회 조건이 바뀌면 아래 기준도 함께 갱신한다.
 -- OWC-003은 최종보고서의 수집 18번으로 고정한다.
 BEGIN;
 
 CREATE OR REPLACE VIEW owc_004.v_trend_runs AS
-WITH anchors AS (
-    SELECT labels.keyword_type, r.endpoint, r.request_body
-    FROM (VALUES (1, '일반'), (2, '연말')) AS labels(run_id, keyword_type)
-    JOIN owc_004.search_trend_runs r USING (run_id)
+WITH anchors(keyword_type, request_body) AS (
+    VALUES
+    ('일반', '{
+        "startDate":"2021-01-04","endDate":"2026-01-25","timeUnit":"week",
+        "keywordGroups":[
+            {"groupName":"선물","keywords":["선물 추천","선물 세트"]},
+            {"groupName":"홈파티","keywords":["홈파티 음식","홈파티 용품"]},
+            {"groupName":"집밥/장보기","keywords":["집밥 메뉴","장보기","밀키트"]},
+            {"groupName":"놀이","keywords":["보드게임","파티게임","실내 놀거리"]},
+            {"groupName":"새해 준비","keywords":["다이어리","달력","플래너"]}
+        ]
+    }'::jsonb),
+    ('연말', '{
+        "startDate":"2021-01-04","endDate":"2026-01-25","timeUnit":"week",
+        "keywordGroups":[
+            {"groupName":"선물","keywords":["크리스마스 선물","연말 선물"]},
+            {"groupName":"홈파티","keywords":["크리스마스 홈파티","연말 홈파티"]},
+            {"groupName":"집밥/장보기","keywords":["연말 음식","크리스마스 장보기"]},
+            {"groupName":"놀이","keywords":["크리스마스 게임","송년회 게임"]},
+            {"groupName":"새해 준비","keywords":["새해 계획","새해 다이어리"]}
+        ]
+    }'::jsonb)
 )
 SELECT 'OWC-004'::text AS project, a.keyword_type, r.run_id, r.collected_at,
        r.request_body, r.response_body,
        row_number() OVER (PARTITION BY a.keyword_type ORDER BY r.run_id DESC) = 1 AS is_current
 FROM anchors a
 JOIN owc_004.search_trend_runs r
-  ON r.endpoint = a.endpoint AND r.request_body = a.request_body
+  ON r.endpoint = 'https://naverapihub.apigw.ntruss.com/search-trend/v1/search'
+ AND r.request_body = a.request_body
 UNION ALL
 SELECT 'OWC-003', '보드게임', run_id, collected_at, request_body, response_body, true
 FROM owc_003.search_trend_runs
