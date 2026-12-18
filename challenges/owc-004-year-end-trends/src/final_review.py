@@ -5,15 +5,14 @@ from pathlib import Path
 
 import pandas as pd
 
+from schedule_keys import validate_candidates, validate_history
+
 out = Path(__file__).resolve().parents[1] / "outputs/final"
 data = pd.read_csv(out / "baseline_check.csv", parse_dates=["상승주"])
 first = ["선물", "홈파티", "다이어리", "플래너", "파티게임"]
 second = ["보드게임", "달력", "집밥/장보기"]
 data = data[data.그룹.isin(first + second)].copy()
-assert (
-    len(data) == 360
-    and not data.duplicated(["그룹", "시즌", "기준월", "탐색시작월", "기준율"]).any()
-)
+validate_history(data, first + second)
 plans = [10 * m + w for m in (10, 11, 12) for w in range(1, 5)]
 dates = {
     (y, p): pd.date_range(f"{y}-{p // 10}-01", periods=p % 10, freq="W-MON")[-1]
@@ -45,8 +44,7 @@ for k, g in data.groupby(["기준월", "탐색시작월", "기준율"]):
 summary = pd.DataFrame(
     rows, columns=["기준월", "탐색시작월", "기준율", "1차", "2차", *metrics]
 )
-summary.to_csv(out / "expanded_comparison.csv", index=False, encoding="utf-8-sig")
-data.to_csv(out / "expanded_history.csv", index=False, encoding="utf-8-sig")
+validate_candidates(summary)
 for k, g in summary.groupby(["기준월", "탐색시작월", "기준율"]):
     print(
         k,
@@ -76,5 +74,6 @@ for name in first + second:
 df = pd.DataFrame(
     calendar, columns=["품목", "예고준비", "본행사준비", "고객예고", "할인"]
 )
+summary.to_csv(out / "expanded_comparison.csv", index=False, encoding="utf-8-sig")
+data.to_csv(out / "expanded_history.csv", index=False, encoding="utf-8-sig")
 df.to_csv(out / "recommended_2027.csv", index=False, encoding="utf-8-sig")
-assert len(summary) == 450

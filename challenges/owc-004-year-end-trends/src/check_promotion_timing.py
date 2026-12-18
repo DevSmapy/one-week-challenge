@@ -4,6 +4,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from schedule_keys import CONDITIONS, PLANS, validate_candidates, validate_history
+
 ROOT = Path(__file__).resolve().parents[1]
 FIRST = ("선물", "홈파티", "파티게임", "다이어리", "플래너")
 SECOND = ("보드게임", "달력", "집밥/장보기")
@@ -65,21 +67,26 @@ def main():
     out = ROOT / "outputs" / "final"
     hist = pd.read_csv(out / "expanded_history.csv", parse_dates=["상승주", "최고점주"])
     summary = pd.read_csv(out / "expanded_comparison.csv")
-    keys = ["기준월", "탐색시작월", "기준율"]
-    assert len(hist) == 360 and not hist.duplicated(keys + ["그룹", "시즌"]).any()
-    assert len(summary) == 450 and not summary.duplicated(keys + ["1차", "2차"]).any()
-    groups = hist.groupby(keys)
+    validate_history(hist, FIRST + SECOND)
+    validate_candidates(summary)
+    groups = hist.groupby(CONDITIONS)
     for key, frame in groups:
         assert set(frame.그룹) == set(FIRST + SECOND) and len(frame) == 40
         for row in frame.itertuples():
             onset, peak = signals(raw[row.그룹], row.시즌, *key)
             assert peak == row.최고점주
             assert onset == row.상승주 or (pd.isna(onset) and pd.isna(row.상승주))
+    for code in PLANS:
+        expected = evaluate(hist, code, code)["판정"]
+        mismatch = hist[str(code)].ne(expected)
+        if mismatch.any():
+            details = hist.loc[mismatch, CONDITIONS + ["그룹", "시즌", str(code)]]
+            raise ValueError(f"일정 {code}의 저장 판정 불일치\n{details.head()}")
     for plan in summary.to_dict("records"):
-        frame = groups.get_group(tuple(plan[k] for k in keys))
+        frame = groups.get_group(tuple(plan[k] for k in CONDITIONS))
         result = evaluate(frame, plan["1차"], plan["2차"])
         assert counts(result) == [plan[k] for k in METRICS], plan
-    print("상승주·최고점주 360행, 일정 비교 450행 일치")
+    print("상승주·최고점주 360행, 품목별 판정 4,320건, 일정 비교 450행 일치")
     base = groups.get_group((9, 10, 15))
     for a, b in [(121, 121), (104, 104), (104, 121)]:
         result = evaluate(base, a, b)

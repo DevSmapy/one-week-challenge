@@ -55,7 +55,7 @@
 - [주간 검색지수](data/owc004_weekly.csv) · [개별 검색어](data/owc004_keywords.csv) · [분석 노트북](notebooks/final_data.ipynb) · [일정 비교 코드](src/final_review.py)
 - [품목별 판정](outputs/final/expanded_history.csv) · [일정별 비교](outputs/final/expanded_comparison.csv) · [2027년 준비 일정](outputs/final/recommended_2027.csv)
 
-저장소 루트에서 아래 명령을 실행하면 [검증 코드](src/check_promotion_timing.py)가 저장된 CSV로 상승주·최고점주 360행과 후보 일정 집계 450행을 대조합니다. 네이버 API 키나 PostgreSQL 연결 없이 실행할 수 있으며 기존 파일은 변경하지 않습니다.
+저장소 루트에서 아래 명령을 실행하면 [검증 코드](src/check_promotion_timing.py)가 저장된 CSV로 상승주·최고점주 360행, 품목별 일정 판정 4,320건, 후보 일정 집계 450행을 대조합니다. 네이버 API 키나 PostgreSQL 연결 없이 실행할 수 있으며 기존 파일은 변경하지 않습니다.
 
 ```bash
 uv run --locked python challenges/owc-004-year-end-trends/src/check_promotion_timing.py
