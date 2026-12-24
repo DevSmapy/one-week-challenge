@@ -12,11 +12,8 @@ masthead, article = source.split("\n\n", 1)
 name, details = masthead.split(" · ", 1)
 heading, article = article.split("\n", 1)
 title = heading.removeprefix("# ")
-headline = " ".join(
-    f"<span>{escape(part)}</span>" for part in title.replace(". ", ".\n").splitlines()
-)
 markdown = mistune.create_markdown(plugins=["table"])
-intro, *sections = article.split("\n## ")
+sections = article.strip().removeprefix("## ").split("\n## ")
 repo = "https://github.com/DevSmapy/one-week-challenge/blob/main/"
 
 
@@ -40,14 +37,12 @@ page = f"""<!doctype html>
 <span>{escape(details)}</span>
 </header>
 <main>
-<article>
-<div class="lead">
-<h1>{headline}</h1>
-{render(intro)}</div>
+<h1>{escape(title)}</h1>
+<div class="columns">
 """
 for section in sections:
-    page += "<section>\n" + render("## " + section) + "</section>\n"
-page += """</article>
+    page += "<article>\n" + render("## " + section) + "</article>\n"
+page += """</div>
 </main>
 <footer><a href="https://github.com/DevSmapy/one-week-challenge">One Week Challenge ↗</a></footer>
 </body>

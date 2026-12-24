@@ -4,7 +4,7 @@ Weekly data challenges focused on problem-solving, analysis, and continuous impr
 >
 > 일주일 동안 하나의 데이터 분석 문제를 정의하고, 분석하고, 검증하고, 회고하는 반복 학습 프로젝트.
 
-**[THE OWC REVIEW · Vol. 01 — 검색이 늘었다. 지금 할인해도 될까?](docs/issues/vol-01/README.md)** · OWC 001–004 특집
+**[THE OWC REVIEW · Vol. 01 — 네 가지 분석으로 돌아본 한 달](docs/issues/vol-01/README.md)** · OWC 001–004 특집
 
 ## 1. Overview
 
