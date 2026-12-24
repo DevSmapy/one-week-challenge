@@ -4,6 +4,8 @@ Weekly data challenges focused on problem-solving, analysis, and continuous impr
 >
 > 일주일 동안 하나의 데이터 분석 문제를 정의하고, 분석하고, 검증하고, 회고하는 반복 학습 프로젝트.
 
+**[THE OWC REVIEW · Vol. 01 — 검색이 늘었다. 지금 할인해도 될까?](docs/issues/vol-01/README.md)** · OWC 001–004 특집
+
 ## 1. Overview
 
 OWC(One Week Challenge)는 매주 하나의 데이터 분석 과제를 수행하며 문제 해결 능력과 데이터 분석 역량을 발전시키기 위한 개인 프로젝트입니다.
