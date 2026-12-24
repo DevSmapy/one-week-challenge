@@ -1,11 +1,32 @@
+@font-face {
+  font-family: "Review Hangul";
+  src: local("Pretendard-Regular"), local("Pretendard Regular");
+  font-weight: 400;
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7AF, U+D7B0-D7FF;
+}
+
+@font-face {
+  font-family: "Review Hangul";
+  src: local("Pretendard-SemiBold"), local("Pretendard SemiBold");
+  font-weight: 600;
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7AF, U+D7B0-D7FF;
+}
+
+@font-face {
+  font-family: "Review Hangul";
+  src: local("Pretendard-Bold"), local("Pretendard Bold");
+  font-weight: 700;
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7AF, U+D7B0-D7FF;
+}
+
 :root {
   --ink: #21251f;
   --accent: #9e321f;
   --rule: 1px solid #928b7c;
-  --sans: system-ui, sans-serif;
+  --sans: "Review Hangul", system-ui, sans-serif;
   color: var(--ink);
   background: #faf8f1;
-  font: 18px/1.85 "AppleMyungjo", "Nanum Myeongjo", Batang, serif;
+  font: 18px/1.85 "Review Hangul", "AppleMyungjo", "Nanum Myeongjo", Batang, serif;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
