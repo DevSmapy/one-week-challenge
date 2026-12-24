@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 274" role="img" aria-label="할인을 두 번으로 나누면 생기는 일">
+<rect width="100%" height="100%" fill="#f1ede2"/>
+<g font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="22" fill="#232821">
+<text x="22" y="36" font-size="25" font-weight="bold">할인을 두 번으로 나누면 생기는 일</text>
+<rect x="22" y="58" width="18" height="18" fill="#253c3a"/>
+<text x="48" y="75">12월 일괄</text>
+<rect x="262" y="58" width="18" height="18" fill="#a43520"/>
+<text x="288" y="75">10월·12월 분할</text>
+<text x="22" y="137">할인 시작 지연</text>
+<rect x="195" y="100" width="352" height="22" fill="#253c3a"/>
+<text x="557" y="120" font-weight="bold" fill="#253c3a">22건</text>
+<rect x="195" y="131" width="144" height="22" fill="#a43520"/>
+<text x="349" y="151" font-weight="bold" fill="#a43520">9건</text>
+<text x="22" y="225">검색 정점 포함</text>
+<rect x="195" y="188" width="224" height="22" fill="#253c3a"/>
+<text x="429" y="208" font-weight="bold" fill="#253c3a">14건</text>
+<rect x="195" y="219" width="112" height="22" fill="#a43520"/>
+<text x="317" y="239" font-weight="bold" fill="#a43520">7건</text>
+</g>
+</svg>
