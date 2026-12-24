@@ -10,7 +10,11 @@ issue = docs / "issues/vol-01"
 source = (issue / "README.md").read_text(encoding="utf-8")
 masthead, article = source.split("\n\n", 1)
 name, details = masthead.split(" · ", 1)
-title = article.splitlines()[0].removeprefix("# ")
+heading, article = article.split("\n", 1)
+title = heading.removeprefix("# ")
+headline = " ".join(
+    f"<span>{escape(part)}</span>" for part in title.replace(". ", ".\n").splitlines()
+)
 markdown = mistune.create_markdown(plugins=["table"])
 intro, *sections = article.split("\n## ")
 repo = "https://github.com/DevSmapy/one-week-challenge/blob/main/"
@@ -38,6 +42,7 @@ page = f"""<!doctype html>
 <main>
 <article>
 <div class="lead">
+<h1>{headline}</h1>
 {render(intro)}</div>
 """
 for section in sections:
