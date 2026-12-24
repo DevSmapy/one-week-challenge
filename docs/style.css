@@ -1,0 +1,63 @@
+:root {
+  --ink: #21251f;
+  --accent: #9e321f;
+  --rule: 1px solid #928b7c;
+  --sans: system-ui, sans-serif;
+  color: var(--ink);
+  background: #faf8f1;
+  font: 18px/1.85 "AppleMyungjo", "Nanum Myeongjo", Batang, serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+body { width: min(92%, 1120px); margin: 2rem auto; }
+header, footer { text-align: center; border-block: 4px double; }
+header div { font: bold min(9vw, 110px)/1.1 Georgia, serif; letter-spacing: -.055em; }
+header span, footer {
+  display: block;
+  padding: .5rem 0;
+  font: 600 .8rem/1.5 var(--sans);
+  letter-spacing: .09em;
+}
+header span { border-top: var(--rule); }
+article { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 4rem; }
+.lead, section:nth-of-type(n+3) { grid-column: 1/-1; }
+.lead { display: grid; grid-template-columns: 2fr 3fr; gap: .7rem 2rem; align-items: center; }
+h1 {
+  grid-column: 1/-1;
+  font-size: clamp(2.25rem, 5.8vw, 4rem);
+  text-align: center;
+  letter-spacing: -.07em;
+  line-height: 1.25;
+  margin: 2rem 0 1rem;
+  text-wrap: balance;
+}
+.lead p { margin: 0; }
+.lead p:has(img) { grid-column: 2; grid-row: 2/4; }
+.lead p:last-child { grid-column: 2; }
+img { display: block; width: 100%; }
+section { border-top: 2px solid; position: relative; }
+section:first-of-type::after {
+  content: ""; position: absolute; inset: 0 -2rem 0 auto; border-right: var(--rule);
+}
+h2 { font-size: 1.6rem; line-height: 1.4; letter-spacing: -.055em; text-wrap: balance; }
+strong, a { color: var(--accent); }
+section:nth-of-type(n+3) { width: min(100%, 740px); margin: auto; }
+blockquote { margin: 2rem 0; padding: 0 1.3rem; border-left: 4px solid var(--accent); font-size: 1.3rem; }
+table { width: 100%; border-collapse: collapse; font: .87rem/1.5 var(--sans); }
+th, td { border-bottom: var(--rule); padding: .55rem .25rem; }
+tr > :first-child { text-align: left; }
+tbody tr:nth-child(3) { background: #efe4d5; color: #7b2618; font-weight: bold; }
+em, ul, h3 { display: block; font: .82rem/1.7 var(--sans); color: #535047; }
+ul { padding-left: 1.1rem; }
+li { margin-bottom: .7rem; }
+hr { border: none; border-top: var(--rule); margin: 2rem 0; }
+footer { margin-top: 2rem; }
+@media (max-width: 850px) {
+  :root { font-size: 16px; }
+  article, .lead { display: block; }
+  .lead p { margin: 1rem 0; }
+  section:first-of-type::after { display: none; }
+  section { margin-top: 2rem; }
+  header span { font-size: .72rem; letter-spacing: .03em; }
+  table { font-size: .78rem; }
+}
