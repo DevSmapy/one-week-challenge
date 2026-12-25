@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 360" role="img" aria-label="할인 일정별 비교 (전체 40건)">
+<rect width="100%" height="100%" fill="#f1ede2"/>
+<g font-family="Arial, Pretendard, Apple SD Gothic Neo, sans-serif" font-size="24" fill="#232821">
+<text x="22" y="42" fill="#253c3a" text-anchor="start" font-weight="700">할인 일정별 비교 (전체 40건)</text>
+<rect x="24" y="64" width="21" height="21" fill="#253c3a"/>
+<text x="56" y="83" fill="#253c3a" text-anchor="start" font-weight="400">12월 일괄</text>
+<rect x="244" y="64" width="21" height="21" fill="#a43520"/>
+<text x="276" y="83" fill="#253c3a" text-anchor="start" font-weight="400">10월·12월 분할</text>
+<text x="22" y="148" fill="#253c3a" text-anchor="start" font-weight="400">적기 시작</text>
+<rect x="170" y="110" width="108" height="23" fill="#253c3a"/>
+<text x="288" y="131" fill="#253c3a" text-anchor="start" font-weight="700">6</text>
+<rect x="170" y="141" width="324" height="23" fill="#a43520"/>
+<text x="504" y="162" fill="#a43520" text-anchor="start" font-weight="700">18</text>
+<text x="22" y="230" fill="#253c3a" text-anchor="start" font-weight="400">시작 지연</text>
+<rect x="170" y="192" width="396" height="23" fill="#253c3a"/>
+<text x="576" y="213" fill="#253c3a" text-anchor="start" font-weight="700">22</text>
+<rect x="170" y="223" width="162" height="23" fill="#a43520"/>
+<text x="342" y="244" fill="#a43520" text-anchor="start" font-weight="700">9</text>
+<text x="22" y="312" fill="#253c3a" text-anchor="start" font-weight="400">정점 포함</text>
+<rect x="170" y="274" width="252" height="23" fill="#253c3a"/>
+<text x="432" y="295" fill="#253c3a" text-anchor="start" font-weight="700">14</text>
+<rect x="170" y="305" width="126" height="23" fill="#a43520"/>
+<text x="306" y="326" fill="#a43520" text-anchor="start" font-weight="700">7</text>
+</g>
+</svg>

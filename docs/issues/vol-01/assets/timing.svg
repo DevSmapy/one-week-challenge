@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 360" role="img" aria-label="12월, 상승 확인일과 검색 정점 주 시작일">
+<rect width="100%" height="100%" fill="#f1ede2"/>
+<g font-family="Arial, Pretendard, Apple SD Gothic Neo, sans-serif" font-size="24" fill="#232821">
+<text x="22" y="42" fill="#253c3a" text-anchor="start" font-weight="700">12월, 상승 확인일과 검색 정점 주 시작일</text>
+<rect x="24" y="66" width="20" height="20" fill="#253c3a"/>
+<text x="56" y="85" fill="#253c3a" text-anchor="start" font-weight="400">상승 확인일</text>
+<rect x="269" y="66" width="20" height="20" fill="#a43520"/>
+<text x="301" y="85" fill="#253c3a" text-anchor="start" font-weight="400">정점 주 시작일</text>
+<text x="22" y="138" fill="#253c3a" text-anchor="start" font-weight="400">2021</text>
+<rect x="119" y="130" width="383" height="2" fill="#c6bcac"/>
+<rect x="172" y="128" width="224" height="5" fill="#253c3a"/>
+<circle cx="172" cy="124" r="7" fill="#253c3a"/>
+<circle cx="396" cy="136" r="7" fill="#a43520"/>
+<text x="157" y="138" fill="#253c3a" text-anchor="end" font-weight="400">13일</text>
+<text x="410" y="138" fill="#a43520" text-anchor="start" font-weight="400">20일</text>
+<text x="637" y="138" fill="#a43520" text-anchor="end" font-weight="700">7일 전</text>
+<text x="22" y="186" fill="#253c3a" text-anchor="start" font-weight="400">2022</text>
+<rect x="119" y="178" width="383" height="2" fill="#c6bcac"/>
+<rect x="364" y="176" width="0" height="5" fill="#253c3a"/>
+<circle cx="364" cy="172" r="7" fill="#253c3a"/>
+<circle cx="364" cy="184" r="7" fill="#a43520"/>
+<text x="349" y="186" fill="#253c3a" text-anchor="end" font-weight="400">19일</text>
+<text x="637" y="186" fill="#a43520" text-anchor="end" font-weight="700">같은 날</text>
+<text x="22" y="234" fill="#253c3a" text-anchor="start" font-weight="400">2023</text>
+<rect x="119" y="226" width="383" height="2" fill="#c6bcac"/>
+<rect x="332" y="224" width="0" height="5" fill="#253c3a"/>
+<circle cx="332" cy="220" r="7" fill="#253c3a"/>
+<circle cx="332" cy="232" r="7" fill="#a43520"/>
+<text x="317" y="234" fill="#253c3a" text-anchor="end" font-weight="400">18일</text>
+<text x="637" y="234" fill="#a43520" text-anchor="end" font-weight="700">같은 날</text>
+<text x="22" y="282" fill="#253c3a" text-anchor="start" font-weight="400">2024</text>
+<rect x="119" y="274" width="383" height="2" fill="#c6bcac"/>
+<rect x="268" y="272" width="0" height="5" fill="#253c3a"/>
+<circle cx="268" cy="268" r="7" fill="#253c3a"/>
+<circle cx="268" cy="280" r="7" fill="#a43520"/>
+<text x="253" y="282" fill="#253c3a" text-anchor="end" font-weight="400">16일</text>
+<text x="637" y="282" fill="#a43520" text-anchor="end" font-weight="700">같은 날</text>
+<text x="22" y="330" fill="#253c3a" text-anchor="start" font-weight="400">2025</text>
+<rect x="119" y="322" width="383" height="2" fill="#c6bcac"/>
+<rect x="460" y="320" width="0" height="5" fill="#253c3a"/>
+<circle cx="460" cy="316" r="7" fill="#253c3a"/>
+<circle cx="460" cy="328" r="7" fill="#a43520"/>
+<text x="445" y="330" fill="#253c3a" text-anchor="end" font-weight="400">22일</text>
+<text x="637" y="330" fill="#a43520" text-anchor="end" font-weight="700">같은 날</text>
+</g>
+</svg>

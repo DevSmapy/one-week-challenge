@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 360" role="img" aria-label="메뉴별 판매 수 상위 5개">
+<rect width="100%" height="100%" fill="#f1ede2"/>
+<g font-family="Arial, Pretendard, Apple SD Gothic Neo, sans-serif" font-size="24" fill="#232821">
+<text x="22" y="42" fill="#253c3a" text-anchor="start" font-weight="700">메뉴별 판매 수 상위 5개</text>
+<text x="22" y="98" fill="#253c3a" text-anchor="start" font-weight="400">햄버거</text>
+<rect x="196" y="75" width="360.76" height="27" fill="#a43520"/>
+<text x="636" y="98" fill="#253c3a" text-anchor="end" font-weight="700">622</text>
+<text x="22" y="154" fill="#253c3a" text-anchor="start" font-weight="400">에다마메</text>
+<rect x="196" y="131" width="359.6" height="27" fill="#a43520"/>
+<text x="636" y="154" fill="#253c3a" text-anchor="end" font-weight="700">620</text>
+<text x="22" y="210" fill="#253c3a" text-anchor="start" font-weight="400">코리안 비프 볼</text>
+<rect x="196" y="187" width="341.04" height="27" fill="#253c3a"/>
+<text x="636" y="210" fill="#253c3a" text-anchor="end" font-weight="700">588</text>
+<text x="22" y="266" fill="#253c3a" text-anchor="start" font-weight="400">치즈버거</text>
+<rect x="196" y="243" width="338.14" height="27" fill="#253c3a"/>
+<text x="636" y="266" fill="#253c3a" text-anchor="end" font-weight="700">583</text>
+<text x="22" y="322" fill="#253c3a" text-anchor="start" font-weight="400">감자튀김</text>
+<rect x="196" y="299" width="331.18" height="27" fill="#253c3a"/>
+<text x="636" y="322" fill="#253c3a" text-anchor="end" font-weight="700">571</text>
+</g>
+</svg>
